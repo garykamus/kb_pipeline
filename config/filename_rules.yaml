@@ -1,0 +1,62 @@
+# config/filename_rules.yaml
+# Filename patterns for the metadata triangulator (Part III, source ②).
+# Applied to the bare filename, NOT the full path.
+
+rules:
+  # Market codes embedded in filename
+  - pattern: "^HK[_-]"
+    extracts:
+      market: HK
+      confidence: 0.85
+  - pattern: "^SG[_-]"
+    extracts:
+      market: SG
+      confidence: 0.85
+  - pattern: "^MY[_-]"
+    extracts:
+      market: MY
+      confidence: 0.85
+
+  # Year in filename
+  - pattern: "[_-](20\\d{2})[_.-]"
+    extracts:
+      year: "$1"
+      confidence: 0.75
+
+  # Version in filename
+  - pattern: "[_ ]v(\\d+(?:\\.\\d+)*)[_.]"
+    extracts:
+      version: "$1"
+      confidence: 0.90
+
+  - pattern: "[_ ]FINAL[_.]"
+    extracts:
+      status: approved
+      confidence: 0.70
+
+  - pattern: "[_ ]DRAFT[_.]"
+    extracts:
+      status: draft
+      confidence: 0.85
+
+  # Change IDs
+  - pattern: "(CR-\\d{4}-[A-Z]{2}-\\d{3,5})"
+    extracts:
+      change_id: "$1"
+      confidence: 0.95
+
+  # Doc type hints
+  - pattern: "ChangeForm|ChangeRequest|CR_"
+    extracts:
+      doc_type: change_form
+      confidence: 0.70
+
+  - pattern: "Spec|FRD|FunctionalSpec"
+    extracts:
+      doc_type: spec
+      confidence: 0.70
+
+  - pattern: "Design|HLD|LLD"
+    extracts:
+      doc_type: design_doc
+      confidence: 0.70

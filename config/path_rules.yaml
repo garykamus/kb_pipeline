@@ -1,0 +1,80 @@
+# config/path_rules.yaml
+# Folder-path patterns for the metadata triangulator (Part III, source ①).
+# Each rule contributes one or more field proposals when its pattern matches
+# the document's folder path.
+#
+# Format:
+#   - pattern: <regex>
+#     extracts:
+#       <field>: <value>          # literal or $N for capture group
+#       confidence: <0.0-1.0>
+
+rules:
+  # ---- Market patterns ----
+  - pattern: "/HK(/|$)"
+    extracts:
+      market: HK
+      confidence: 0.95
+
+  - pattern: "/(SG|Singapore)(/|$)"
+    extracts:
+      market: SG
+      confidence: 0.95
+
+  - pattern: "/(MY|Malaysia)(/|$)"
+    extracts:
+      market: MY
+      confidence: 0.95
+
+  - pattern: "/(JP|Japan)(/|$)"
+    extracts:
+      market: JP
+      confidence: 0.95
+
+  - pattern: "/(TH|Thailand)(/|$)"
+    extracts:
+      market: TH
+      confidence: 0.95
+
+  # ---- Year patterns ----
+  - pattern: "/(20\\d{2})(/|$)"
+    extracts:
+      year: "$1"
+      confidence: 0.85
+
+  # ---- Doc type patterns ----
+  - pattern: "/(Changes?|ChangeForms?|CR|ChangeRequest)(/|$)"
+    extracts:
+      doc_type: change_form
+      confidence: 0.85
+
+  - pattern: "/(Specs?|Specifications?|FRD|FunctionalSpec)(/|$)"
+    extracts:
+      doc_type: spec
+      confidence: 0.85
+
+  - pattern: "/(Design|HLD|LLD|TechDesign)(/|$)"
+    extracts:
+      doc_type: design_doc
+      confidence: 0.85
+
+  - pattern: "/(Requirements?|BRD|BusinessRequirements?)(/|$)"
+    extracts:
+      doc_type: requirement
+      confidence: 0.85
+
+  - pattern: "/(Procedures?|SOP|RunBooks?)(/|$)"
+    extracts:
+      doc_type: procedure
+      confidence: 0.85
+
+  - pattern: "/(TestPlans?|TestCases?|UAT)(/|$)"
+    extracts:
+      doc_type: test_plan
+      confidence: 0.85
+
+  # ---- Version patterns ----
+  - pattern: "/v(\\d+(?:\\.\\d+)*)(/|$)"
+    extracts:
+      version: "$1"
+      confidence: 0.80

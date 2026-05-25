@@ -1,0 +1,43 @@
+# config/glossary.yaml
+# Domain acronym glossary for Technique 7 (glossary expansion).
+# First occurrence of each non-ambiguous term in a chunk gets its
+# expansion appended in parentheses.
+#
+# Ambiguous: true means "do not auto-expand" (term has multiple meanings).
+
+terms:
+  AML:
+    expansion: "Anti-Money Laundering"
+  KYC:
+    expansion: "Know Your Customer"
+  NAV:
+    expansion: "Net Asset Value"
+  MTM:
+    expansion: "Mark to Market"
+  PnL:
+    expansion: "Profit and Loss"
+  PNL:
+    expansion: "Profit and Loss"
+  STP:
+    expansion: "Straight-Through Processing"
+  T+2:
+    expansion: "Trade date plus 2 business days"
+  ETF:
+    expansion: "Exchange-Traded Fund"
+  SFC:
+    expansion: "Securities and Futures Commission"
+  MAS:
+    expansion: "Monetary Authority of Singapore"
+  HKMA:
+    expansion: "Hong Kong Monetary Authority"
+  CIB:
+    expansion: "Corporate and Investment Banking"
+
+  # Ambiguous — flagged so we don't expand incorrectly
+  FX:
+    expansion: "Foreign Exchange"
+    ambiguous: true       # could also mean FedEx in some docs
+
+  IM:
+    expansion: "Initial Margin"
+    ambiguous: true       # could be Instant Messaging
